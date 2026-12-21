@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Dr. Rajeev Path Lab & Allergy Care Center, Nagaur</title>
+<meta name="description" content="Dr. Rajeev Path Lab & Allergy Care Center, Nagaur: blood tests, test rates, home sample collection and online reports."><script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Dr. Rajeev Path Lab & Allergy Care Center","address":{"@type":"PostalAddress","addressLocality":"Nagaur","addressRegion":"Rajasthan","addressCountry":"IN"}}</script><meta name="claude:search" content="Website of a pathology lab in Nagaur, Rajasthan. Patients see the test list with rates, book an appointment or home sample collection, and download their report with a Report ID. The lab owner has a private panel for billing, report entry, tests and UPI QR. Clean blue and cyan medical look, similar to a diagnostic centre site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f8fd;--c:#fff;--t:#0b1f3a;--m:#5b6b80;--p:#0a6cff;--a:#06b6d4;--bd:#d8e4f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07142a;--c:#0e2140;--t:#e8f0fb;--m:#93a4bb;--bd:#1d3358}}
+:root[data-theme=dark]{--bg:#07142a;--c:#0e2140;--t:#e8f0fb;--m:#93a4bb;--bd:#1d3358}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:880px;margin:auto;padding:12px}
+.hero{background:linear-gradient(135deg,#06265a,#0a6cff 60%,#06b6d4);color:#fff;border-radius:18px;padding:24px 18px}
+.hero h1{margin:0 0 4px;font-size:24px}.hero p{margin:4px 0;opacity:.9}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+button,.b{background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;margin:3px 3px 3px 0}
+.b2{background:var(--c);color:var(--p);border:1px solid var(--p)}.g2{background:#16a34a}.r{background:#dc2626}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--t);font:inherit;margin:4px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}.tabs button{background:var(--c);color:var(--t);border:1px solid var(--bd);white-space:nowrap}.tabs .on{background:var(--p);color:#fff}
+.list{max-height:300px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--bd);align-items:center}.row small{color:var(--m)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.st b{display:block;font-size:20px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--bd);padding:6px;text-align:left;font-size:14px}
+.warn{background:#fff4d6;color:#5a4300;border-radius:10px;padding:8px 10px;font-size:13px}
+.ov{overflow-x:auto}[hidden]{display:none!important}.m{color:var(--m)}
+@media print{body *{visibility:hidden}#ro,#ro *{visibility:visible}#ro{position:absolute;left:0;top:0;width:100%}}</style></head><body><div class="w">
+<div class="hero"><h1 id="hn">Dr. Rajeev Path Lab & Allergy Care Center</h1><p id="ha">Nagaur, Rajasthan</p><p>Accurate reports · Home sample collection · Online report download</p>
+<div id="hb"></div><div id="nt" class="m" style="color:#fff"></div></div>
+<p id="msg" class="warn" hidden></p>
+<div class="tabs" id="tabs"><button class="on" data-v="home">Tests & Booking</button><button data-v="rep">Report Download</button><button data-v="adm" id="tabAdmin" hidden>Admin</button></div>
+
+<div id="v-home"><div class="card"><h3>Tests & Rates</h3><input id="q" placeholder="Test search karein (CBC, sugar, thyroid…)"><div id="tl" class="list"></div>
+<p class="m" id="sc"></p></div>
+<div class="card"><h3>Appointment / Home Collection</h3><div class="g"><input id="pn" placeholder="Patient ka naam"><input id="pm" placeholder="Mobile number" inputmode="numeric"><input id="pd" type="date"></div>
+<label><input type="checkbox" id="ph" style="width:auto"> Home sample collection chahiye</label><button onclick="book()">Book Karein</button><p id="pr"></p></div></div>
+
+<div id="v-rep" hidden><div class="card"><h3>Apni Report Download Karein</h3><div class="g"><input id="ri" placeholder="Report ID"><input id="rm" placeholder="Mobile ke last 4 digit" inputmode="numeric" maxlength="4"></div><button onclick="look()">Report Dekhein</button><p id="re"></p></div><div id="ro"></div></div>
+
+<div id="v-adm" hidden><div class="card"><div class="st"><div><b id="s1">0</b>Aaj ka collection ₹</div><div><b id="s2">0</b>Pending reports</div><div><b id="s3">0</b>Bookings</div></div></div>
+<div class="tabs" id="at"><button data-a="bill" class="on">Naya Bill</button><button data-a="rep">Reports</button><button data-a="bk">Bookings</button><button data-a="tests">Tests & Rates</button><button data-a="set">Settings</button></div><div id="adm"></div></div>
+<p class="m" style="text-align:center;font-size:12px">Report sirf doctor/lab professional ki approval ke baad hi release hoti hai. · <a href="#" onclick="login();return false">Staff Login</a></p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uid=()=>Math.random().toString(36).slice(2,10);
+const D=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let db,own=false,at='bill',S={name:'Dr. Rajeev Path Lab & Allergy Care Center',phone:'',addr:'Nagaur, Rajasthan',upi:'',operator:'Kailashi Bora',notice:''},T=[],R=[],B=[],sel=new Set(),pub=new Set();
+const SEED=[["CBC (Complete Blood Count)","Hematology",300,"","—"],["Hemoglobin","Hematology",100,"g/dL","12-16"],["ESR","Hematology",100,"mm/hr","0-20"],["Blood Sugar Fasting","Biochemistry",80,"mg/dL","70-100"],["Blood Sugar PP","Biochemistry",80,"mg/dL","70-140"],["HbA1c","Biochemistry",450,"%","4-5.6"],["Lipid Profile","Biochemistry",600,"","—"],["LFT","Biochemistry",600,"","—"],["KFT","Biochemistry",600,"","—"],["Widal","Serology",150,"","Negative"],["CRP","Serology",300,"mg/L","0-6"],["Urine R/M","Clinical Pathology",80,"","—"],["TSH","Hormones",350,"µIU/mL","0.4-4.0"],["Vitamin D","Special",900,"ng/mL","30-100"],["Blood Group","Blood Bank",80,"","—"]];
+function show(v){["home","rep","adm"].forEach(x=>$("#v-"+x).hidden=x!=v);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v=="adm")adm()}
+$("#tabs").onclick=e=>e.target.dataset.v&&show(e.target.dataset.v);
+$("#at").onclick=e=>{if(e.target.dataset.a){at=e.target.dataset.a;document.querySelectorAll("#at button").forEach(b=>b.classList.toggle("on",b==e.target));adm()}};
+$("#q").oninput=tests;$("#pd").value=D;
+function hdr(){$("#hn").textContent=S.name;document.title=S.name;$("#ha").textContent=S.addr;$("#nt").textContent=S.notice||"";
+ const p=(S.phone||"").replace(/\D/g,"");$("#hb").innerHTML=p?`<a class="b" href="tel:${p}">📞 Call</a><a class="b g2" target="_blank" href="https://wa.me/91${p.slice(-10)}">WhatsApp</a>`:""}
+function tests(){const q=$("#q").value.toLowerCase(),l=T.filter(t=>t.name.toLowerCase().includes(q)||(t.dept||"").toLowerCase().includes(q));
+ $("#tl").innerHTML=l.map(t=>`<label class="row"><span><input type="checkbox" style="width:auto" ${pub.has(t.id)?"checked":""} onchange="pub.has('${t.id}')?pub.delete('${t.id}'):pub.add('${t.id}')"> ${E(t.name)} <small>${E(t.dept)}</small></span><b>₹${E(t.price)}</b></label>`).join("")||'<div class="row m">Abhi koi test listed nahi hai.</div>'}
+async function book(){const n=$("#pn").value.trim(),m=$("#pm").value.replace(/\D/g,"");if(!n||m.length<10)return $("#pr").textContent="Naam aur 10 digit mobile dalein.";
+ try{await API("POST","/api/booking",{name:n,mobile:m,date:$("#pd").value,home:$("#ph").checked,tests:T.filter(x=>pub.has(x.id)).map(x=>x.name)});$("#pr").textContent="✅ Booking mil gayi. Lab aapse sampark karegi."}catch(e){$("#pr").textContent="Booking nahi hui, kripya call karein."}}
+function flag(t){const m=String(t.r||"").match(/([\d.]+)\s*-\s*([\d.]+)/),v=parseFloat(t.v);if(!m||isNaN(v))return"";return v<+m[1]?"L":v>+m[2]?"H":""}
+function rep(r){return`<div style="font-family:system-ui;max-width:760px;margin:auto;padding:16px;border:1px solid #ccd;border-radius:10px;color:#111;background:#fff"><h2 style="margin:0;color:#0a3d91">${E(S.name)}</h2><div>${E(S.addr)} ${E(S.phone)}</div><hr><table style="width:100%;font-size:14px"><tr><td>Patient: <b>${E(r.name)}</b></td><td>Age/Sex: ${E(r.age)}/${E(r.sex)}</td></tr><tr><td>Report ID: ${E(r.id)}</td><td>Date: ${E(r.date)}</td></tr><tr><td>Referred by: ${E(r.doc||"Self")}</td><td>Mobile: ${E(r.mobile)}</td></tr></table><table style="width:100%;margin-top:10px;border-collapse:collapse"><tr style="background:#eaf2ff"><th align=left>Test</th><th align=left>Result</th><th align=left>Unit</th><th align=left>Reference</th></tr>${r.items.map(t=>`<tr><td>${E(t.n)}</td><td><b>${E(t.v)}</b> ${flag(t)?`<b style="color:#c00">${flag(t)}</b>`:""}</td><td>${E(t.u)}</td><td>${E(t.r)}</td></tr>`).join("")}</table><p style="margin-top:30px">Authorized Signatory: ______________________</p><small>Lab report clinical context me doctor se discuss karein.</small></div>`}
+async function look(){const i=$("#ri").value.trim(),m=$("#rm").value.trim();$("#ro").innerHTML="";
+ try{const r=await API("POST","/api/report",{id:i,last4:m});$("#re").textContent="";window._r=r;$("#ro").innerHTML=rep(r)+`<button onclick="dl()">⬇ Download</button><button class="b2" onclick="print()">🖨 Print / PDF</button><a class="b g2" target="_blank" href="${wa(r)}">WhatsApp se bhejein</a>`}catch(e){$("#re").textContent="Report nahi mili ya abhi ready nahi hai."}}
+function dl(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html><meta charset=utf-8><title>Report</title>"+rep(_r)],{type:"text/html"}));a.download="Report-"+_r.id+".html";a.click()}
+const wa=r=>`https://wa.me/91${String(r.mobile).slice(-10)}?text=`+encodeURIComponent(`Namaste ${r.name}, ${S.name} se aapki report ready hai.\nReport ID: ${r.id}\nDekhne ke liye: ${location.href.split("#")[0]}\n(Report Download tab me ID aur mobile ke last 4 digit dalein)`);
+const due=r=>r.total-r.disc-r.paid;
+function adm(){if(!own)return;if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#adm"))return;
+ $("#s1").textContent=R.filter(r=>r.date==D).reduce((a,r)=>a+(+r.paid||0),0);$("#s2").textContent=R.filter(r=>r.status!="ready").length;$("#s3").textContent=B.length;
+ const A=$("#adm");
+ if(at=="bill"){if(!$("#bn"))A.innerHTML=`<div class="card"><h3>Naya Bill (Operator: ${E(S.operator)})</h3><div class="g"><input id="bn" placeholder="Patient name"><input id="ba" type="number" placeholder="Age"><select id="bs"><option>M<option>F</select><input id="bm" placeholder="Mobile 10 digit" inputmode="numeric"><input id="bd" placeholder="Referred by Dr."></div><input id="bq" placeholder="Test search" oninput="bt()"><div id="bl" class="list"></div><div class="g"><input id="bx" type="number" placeholder="Discount ₹" oninput="bt()"><input id="bp" type="number" placeholder="Paid ₹"></div><p id="bt2"></p><button onclick="saveBill()">Bill Save Karein</button></div>`;bt()}
+ else if(at=="rep")A.innerHTML=`<div class="card ov"><table><tr><th>Patient</th><th>ID</th><th>Due</th><th>Status</th><th></th></tr>${R.map(r=>`<tr><td>${E(r.name)}<br><small>${E(r.date)}</small></td><td>${r.id}</td><td>₹${due(r)}</td><td>${r.status=="ready"?"✅ Ready":"⏳ Pending"}</td><td><button onclick="editR('${r.id}')">Open</button></td></tr>`).join("")||"<tr><td>Koi report nahi.</td></tr>"}</table></div>`;
+ else if(at=="tests")A.innerHTML=`<div class="card"><h3>Tests & Rates</h3><p class="m">Apne rate yahan set karein. Sample rates sirf example hain.</p>${T.map(t=>`<div class="g" style="margin-bottom:8px"><input value="${E(t.name)}" onchange="ut('${t.id}','name',this.value)"><input value="${E(t.dept)}" onchange="ut('${t.id}','dept',this.value)"><input type="number" value="${E(t.price)}" onchange="ut('${t.id}','price',+this.value)"><input value="${E(t.unit)}" placeholder="Unit" onchange="ut('${t.id}','unit',this.value)"><input value="${E(t.ref)}" placeholder="Reference" onchange="ut('${t.id}','ref',this.value)"><button class="r" onclick="db.doc('tests/${t.id}').delete()">Delete</button></div>`).join("")}<button onclick="addT()">+ Naya Test</button>${T.length?"":'<button class="b2" onclick="seed()">Sample tests load karein</button>'}</div>`;
+ else if(at=="bk")A.innerHTML=`<div class="card ov"><table>${B.map(b=>`<tr><td>${E(b.name)}<br><small>${E(b.date)} ${b.home?"🏠 Home":""}</small></td><td>${E((b.tests||[]).join(", "))}</td><td><a class="b g2" target="_blank" href="https://wa.me/91${E(String(b.mobile).slice(-10))}">WhatsApp</a></td><td><button class="r" onclick="db.doc('bookings/${b.id}').delete()">✕</button></td></tr>`).join("")||"<tr><td>Koi booking nahi.</td></tr>"}</table></div>`;
+ else A.innerHTML=`<div class="card"><h3>Settings</h3>${[["name","Lab ka naam"],["phone","Mobile number (call/WhatsApp)"],["addr","Address"],["upi","UPI ID (QR ke liye)"],["operator","Operator ka naam"],["notice","Website par message / notice"]].map(([k,l])=>`<label>${l}<input id="s_${k}" value="${E(S[k])}"></label>`).join("")}<button onclick="saveS()">Save</button></div>`}
+function bt(){const q=($("#bq")?.value||"").toLowerCase();$("#bl").innerHTML=T.filter(t=>t.name.toLowerCase().includes(q)).map(t=>`<label class="row"><span><input type="checkbox" style="width:auto" ${sel.has(t.id)?"checked":""} onchange="sel.has('${t.id}')?sel.delete('${t.id}'):sel.add('${t.id}');bt()"> ${E(t.name)}</span><b>₹${t.price}</b></label>`).join("")||'<div class="row m">Pehle Tests tab me tests add karein.</div>';
+ const tot=T.filter(t=>sel.has(t.id)).reduce((a,t)=>a+t.price,0);$("#bt2").innerHTML=`Total: <b>₹${tot}</b> · Payable: <b>₹${tot-(+$("#bx").value||0)}</b>`}
+async function saveBill(){const it=T.filter(t=>sel.has(t.id)),m=$("#bm").value.replace(/\D/g,"");if(!$("#bn").value.trim()||m.length<10||!it.length)return alert&&0,$("#bt2").textContent="Naam, 10 digit mobile aur kam se kam 1 test chahiye.";
+ const tot=it.reduce((a,t)=>a+t.price,0),x=uid(),r={id:x,name:$("#bn").value.trim(),age:$("#ba").value,sex:$("#bs").value,mobile:m.slice(-10),doc:$("#bd").value,date:D,ts:Date.now(),items:it.map(t=>({n:t.name,u:t.unit||"",r:t.ref||"",v:""})),total:tot,disc:+$("#bx").value||0,paid:+$("#bp").value||0,status:"pending"};
+ await db.doc("reports/"+x).set(r);sel.clear();R.unshift(r);at="rep";editR(x)}
+function editR(i){const r=R.find(x=>x.id==i);at="rep";$("#adm").innerHTML=`<div class="card"><b>${E(r.name)}</b> · ID <b>${r.id}</b> · Total ₹${r.total-r.disc} · Due ₹${due(r)}<div id="qr" style="margin:8px"></div>${r.items.map((t,k)=>`<div class="g"><b>${E(t.n)}</b><input id="v${k}" value="${E(t.v)}" placeholder="Result"><input id="u${k}" value="${E(t.u)}" placeholder="Unit"><input id="f${k}" value="${E(t.r)}" placeholder="Reference"></div>`).join("")}<label>Paid ₹<input id="pd2" type="number" value="${r.paid}"></label><button onclick="svR('${r.id}',0)">Save</button><button class="g2" onclick="svR('${r.id}',1)">Approve – Report Ready</button> <a class="b g2" target="_blank" href="${wa(r)}">WhatsApp</a><button class="b2" onclick="at='rep';adm()">Back</button></div>`;
+ if(S.upi&&due(r)>0&&window.QRCode)new QRCode($("#qr"),{text:`upi://pay?pa=${S.upi}&pn=${encodeURIComponent(S.name)}&am=${due(r)}&cu=INR`,width:150,height:150})}
+async function svR(i,rd){const r=R.find(x=>x.id==i);r.items.forEach((t,k)=>{t.v=$("#v"+k).value;t.u=$("#u"+k).value;t.r=$("#f"+k).value});r.paid=+$("#pd2").value||0;if(rd)r.status="ready";await db.doc("reports/"+i).set(r);at="rep";adm()}
+const ut=(i,k,v)=>db.doc("tests/"+i).update({[k]:v});
+const addT=()=>{const x=uid();db.doc("tests/"+x).set({id:x,name:"Naya Test",dept:"General",price:0,unit:"",ref:""})};
+const seed=()=>SEED.forEach(s=>{const x=uid();db.doc("tests/"+x).set({id:x,name:s[0],dept:s[1],price:s[2],unit:s[3],ref:s[4]})});
+async function saveS(){const o={};["name","phone","addr","upi","operator","notice"].forEach(k=>o[k]=$("#s_"+k).value);await db.doc("settings/main").set(o);at="set";$("#adm").insertAdjacentHTML("beforeend","<p>✅ Saved</p>")}
+const subs={},refresh=c=>(subs[c]||[]).forEach(f=>f()),sub=(c,f)=>{(subs[c]=subs[c]||[]).push(f);f()};
+const API=(m,u,b)=>fetch(u,{method:m,headers:{"Content-Type":"application/json","X-Pin":sessionStorage.pin||""},body:b?JSON.stringify(b):undefined}).then(r=>r.ok?r.json():Promise.reject(r.status));
+db={collection:c=>({onSnapshot:cb=>sub(c,()=>API("GET","/api/c/"+c).then(d=>cb({docs:d.map(x=>({data:()=>x}))})).catch(()=>{}))}),
+ doc:p=>{const[c,i]=p.split("/"),w=(m,o)=>API(m,`/api/c/${c}/${i}`,o).then(()=>refresh(c));return{onSnapshot:cb=>sub(c,()=>API("GET","/api/c/"+c).then(d=>{const x=d.find(y=>y._id==i);cb({exists:!!x,data:()=>x})}).catch(()=>{})),set:o=>w("PUT",o),update:o=>w("PATCH",o),delete:()=>w("DELETE")}}};
+async function login(){const p=prompt("Staff PIN:");if(!p)return;sessionStorage.pin=p;try{await API("POST","/api/login");location.reload()}catch(e){sessionStorage.pin="";alert("Galat PIN")}}
+(async()=>{if(sessionStorage.pin){try{await API("POST","/api/login");own=true}catch(e){sessionStorage.pin=""}}
+ $("#tabAdmin").hidden=!own;hdr();tests();
+ if(!db)return($("#msg").hidden=false,$("#msg").textContent="Data abhi load nahi ho pa raha. Page ko claude.ai me sign in karke kholein.");
+ db.doc("settings/main").onSnapshot(s=>{if(s.exists)S={...S,...s.data()};hdr()});
+ db.collection("tests").onSnapshot(s=>{T=s.docs.map(d=>d.data()).sort((a,b)=>a.name.localeCompare(b.name));tests();if(own)adm()});
+ if(own){db.collection("reports").onSnapshot(s=>{R=s.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts);if(!$("#pd2"))adm()});db.collection("bookings").onSnapshot(s=>{B=s.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts);if(at=="bk")adm()});setInterval(()=>{if(!$("#pd2")){refresh("reports");refresh("bookings")}},30000);}
+})();
+</script></body></html>
